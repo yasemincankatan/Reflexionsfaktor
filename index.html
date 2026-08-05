@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Fehlanpassung und Reflexion</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#172033;color:#fff;padding:18px}header h1{margin:0;font-size:clamp(1.4rem,4vw,2rem)}header p{margin:.4rem 0 0;color:#dbe3ef}
+main{max-width:1150px;margin:auto;padding:16px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 5px 20px #17203314}
+h2{margin-top:0}.lead{font-weight:800}.controls{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:10px}.control{display:flex;flex-direction:column;gap:5px}
+select,button{font:inherit;padding:10px;border-radius:9px}select{border:1px solid #b9c3d1;background:#fff}button{border:0;min-height:46px;cursor:pointer}.primary{background:#2457d6;color:#fff;font-weight:700}.secondary{background:#667085;color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.chainwrap{overflow-x:auto}.chain{min-width:1000px;display:grid;grid-template-columns:170px 170px 150px 170px 260px;align-items:center;text-align:center;padding:8px 0}
+.devicebox{height:110px;border:3px solid #465063;border-radius:12px;background:linear-gradient(#eef2f6,#ccd5df);padding:8px}.screen{height:42px;background:#183327;border-radius:6px;margin:8px}.screen:after{content:"";display:block;width:75%;height:2px;background:#58e39d;margin:20px auto}
+.cableline{height:16px;background:#1e2632;border-radius:8px;position:relative}.cableline:after{content:"";position:absolute;left:10px;right:10px;top:5px;height:5px;background:#d4a83e}
+.adapterbody{height:44px;background:linear-gradient(90deg,#68717f,#d0d5dd,#68717f);border:2px solid #586273;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.lpa{height:135px;position:relative;margin:auto;width:230px}.boom{position:absolute;left:20px;right:20px;top:67px;height:6px;background:#333d4b}.mast{position:absolute;left:112px;top:67px;width:7px;height:60px;background:#333d4b}
+.elem{position:absolute;top:50%;height:4px;background:#333d4b;transform:translateY(-50%)}.e1{left:25px;width:185px}.e2{left:38px;width:158px}.e3{left:51px;width:132px}.e4{left:65px;width:104px}.e5{left:79px;width:76px}.e6{left:92px;width:50px}
+.label{font-weight:700;margin-top:5px}.value{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:999px;background:#e8f5ee;color:#176740}.bad{background:#ffe5e8;color:#a11f2b}
+canvas{width:100%;height:390px;border:1px solid #d7dee9;border-radius:12px;background:#fff}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.blue{background:#2457d6}.red{background:#c83d49}.green{background:#21865b}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{border:1px solid #d7dee9;border-radius:10px;padding:10px}.big{font-size:1.5rem;font-weight:800}.bar{height:17px;background:#e8edf4;border-radius:999px;overflow:hidden}.fill{height:100%;background:#21865b}
+.note{border-left:5px solid #2457d6;background:#eef3ff;padding:10px}.scope{background:#14271f;border-radius:12px}.scope canvas{height:150px;background:transparent;border:0}.task p{margin:.8rem 0}.task ol{padding-left:1.3rem}
+@media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}canvas{height:320px}}@media(max-width:520px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Fehlanpassung und Reflexion</h1><p>Wellenwiderstände verändern, einen einzelnen Impuls senden und Beobachtungen auf dem Arbeitsblatt festhalten.</p></header>
+<main>
+<section class="card"><div class="lead">Leitfrage: An welcher Stelle der Messkette entsteht eine Fehlanpassung - und was passiert dort mit der Signalwelle?</div></section>
+
+<section class="card">
+<h2>Messkette einstellen</h2>
+<div class="controls">
+<div class="control"><label><b>Generatorausgang</b></label><select id="source"><option value="50">50 Ω</option><option value="75">75 Ω</option></select></div>
+<div class="control"><label><b>Koaxkabel 1</b></label><select id="cable1"><option value="50">50 Ω</option><option value="75">75 Ω</option></select></div>
+<div class="control"><label><b>Adapter</b></label><select id="adapter"><option value="50">50 Ω</option><option value="75">75 Ω</option></select></div>
+<div class="control"><label><b>Koaxkabel 2</b></label><select id="cable2"><option value="50">50 Ω</option><option value="75">75 Ω</option></select></div>
+<div class="control"><label><b>Störfestigkeitsantenne</b></label><select id="antenna"><option value="50">50 Ω</option><option value="75">75 Ω</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="send">Einmaligen Impuls senden</button><button class="secondary" id="reset">Alle Werte auf 50 Ω setzen</button></div>
+</section>
+
+<section class="card"><h2>Messkette</h2><div class="chainwrap"><div class="chain">
+<div><div class="devicebox"><b>Signalgenerator</b><div class="screen"></div><small id="sv">50 Ω</small></div><div class="label">Quelle</div></div>
+<div><div class="cableline"></div><div class="label">Koaxkabel 1</div><span id="c1v" class="value">50 Ω</span></div>
+<div><div class="adapterbody">Adapter</div><div class="label">Übergang</div><span id="av" class="value">50 Ω</span></div>
+<div><div class="cableline"></div><div class="label">Koaxkabel 2</div><span id="c2v" class="value">50 Ω</span></div>
+<div><div class="lpa"><div class="boom"></div><div class="mast"></div><div class="elem e1"></div><div class="elem e2"></div><div class="elem e3"></div><div class="elem e4"></div><div class="elem e5"></div><div class="elem e6"></div></div><div class="label">Störfestigkeitsantenne</div><span id="anv" class="value">50 Ω</span></div>
+</div></div></section>
+
+<section class="card"><h2>Signalwelle</h2><canvas id="wave"></canvas>
+<div class="legend"><span><i class="dot blue"></i>hinlaufende Welle</span><span><i class="dot red"></i>reflektierte Welle</span><span><i class="dot green"></i>messbare Gesamtspannung</span></div>
+<p class="note">Beobachte die Amplitude unmittelbar vor und nach einer Übergangsstelle. Die Simulation zeigt nur die beobachtbaren Vorgänge; die fachliche Auswertung erfolgt anschließend gemeinsam.</p></section>
+
+<section class="card"><h2>Oszilloskop am Ende der Messkette</h2><div class="scope"><canvas id="scope"></canvas></div></section>
+
+<section class="card"><h2>Vergleichswerte</h2><div class="metrics">
+<div class="metric">Empfangsspannung<div id="uv" class="big">unverändert</div><div class="bar"><div id="ub" class="fill" style="width:100%"></div></div></div>
+<div class="metric">Übertragene Leistung<div id="pv" class="big">unverändert</div><div class="bar"><div id="pb" class="fill" style="width:100%"></div></div></div>
+</div><p class="note">Die Anzeigen dienen nur dem qualitativen Vergleich der Einstellungen. Eine Berechnung mit einer Formel ist nicht Teil des Arbeitsauftrags.</p></section>
+
+<section class="card task"><h2>Arbeitsauftrag</h2>
+<p>Führe die vorgegebenen Einstellungen durch. Sende jeweils nur einen Impuls und notiere deine Beobachtungen auf dem Arbeitsblatt.</p>
+</section>
+</main>
+
+<script>
+const ids=['source','cable1','adapter','cable2','antenna'];const els=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+const C=document.getElementById('wave'),X=C.getContext('2d'),S=document.getElementById('scope'),Y=S.getContext('2d');
+let t=0,run=false,raf;
+function fit(c,x){let d=devicePixelRatio||1,r=c.getBoundingClientRect();c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0)}
+function g(a,b){return(b-a)/(b+a)}
+function cfg(){let z=ids.map(id=>+els[id].value),pos=[.05,.28,.43,.67,.89],f=[];for(let i=0;i<4;i++)if(z[i]!=z[i+1])f.push({x:pos[i+1],a:z[i],b:z[i+1]});return{z,f}}
+function ui(){let c=cfg(),tr=1;c.f.forEach(f=>tr*=1-Math.abs(g(f.a,f.b)));tr=Math.max(.12,tr);let u=Math.round(tr*100),p=Math.round(tr*tr*100),map=[sv,c1v,av,c2v,anv];map.forEach((e,i)=>{e.textContent=c.z[i]+' Ω';if(e.tagName!=='SMALL')e.className='value '+(c.z[i]==50?'':'bad')});uv.textContent=c.f.length?'verringert':'unverändert';pv.textContent=c.f.length?'verringert':'unverändert';ub.style.width=(c.f.length?65:100)+'%';pb.style.width=(c.f.length?45:100)+'%'}
+function pulse(x,c,a){return a*Math.exp(-Math.pow((x-c)/.045,2))*Math.sin((x-c)*42)}
+function pieces(){let c=cfg(),v=.22,pos=.03+v*t,ps=[{c:pos,a:1,l:0,r:1,k:'b'}],amp=1;for(let f of c.f){if(pos>=f.x){let dt=t-(f.x-.03)/v,q=Math.abs(g(f.a,f.b)),incoming=amp;ps=ps.filter(p=>!(p.k==='b'&&p.c>=f.x));ps.push({c:f.x+v*dt,a:incoming*(1-q),l:f.x,r:1,k:'b'});ps.push({c:f.x-v*dt,a:incoming*q,l:0,r:f.x,k:'r'});amp*=1-q}else break}return{c,ps}}
+function draw(){let W=C.clientWidth,H=C.clientHeight,x0=45,x1=W-30,w=x1-x0,y=H/2,o=pieces();X.clearRect(0,0,W,H);X.fillStyle='#fff';X.fillRect(0,0,W,H);let m=[.05,.28,.43,.67,.89],lab=['Quelle','Koax 1','Adapter','Koax 2','Antenne'];m.forEach((q,i)=>{let x=x0+q*w;X.strokeStyle='#e4e8ef';X.beginPath();X.moveTo(x,25);X.lineTo(x,H-40);X.stroke();X.fillStyle='#667085';X.font='12px system-ui';X.textAlign='center';X.fillText(lab[i],x,H-15)});X.strokeStyle='#ccd4df';X.beginPath();X.moveTo(x0,y);X.lineTo(x1,y);X.stroke();
+function curve(k,col){X.beginPath();for(let i=0;i<600;i++){let q=i/599,val=0;o.ps.filter(p=>p.k==k&&q>=p.l&&q<=p.r).forEach(p=>val+=pulse(q,p.c,p.a));let xx=x0+q*w,yy=y-val*88;i?X.lineTo(xx,yy):X.moveTo(xx,yy)}X.strokeStyle=col;X.lineWidth=2.4;X.stroke()}curve('b','#2457d6');curve('r','#c83d49');X.beginPath();for(let i=0;i<600;i++){let q=i/599,val=0;o.ps.forEach(p=>{if(q>=p.l&&q<=p.r)val+=pulse(q,p.c,p.a)});let xx=x0+q*w,yy=y-val*88;i?X.lineTo(xx,yy):X.moveTo(xx,yy)}X.strokeStyle='#21865b';X.lineWidth=2;X.stroke();scope(o)}
+function scope(o){let W=S.clientWidth,H=S.clientHeight;Y.clearRect(0,0,W,H);Y.strokeStyle='#58e39d33';for(let x=0;x<W;x+=30){Y.beginPath();Y.moveTo(x,0);Y.lineTo(x,H);Y.stroke()}let amp=0;o.ps.filter(p=>p.k==='b'&&p.c>.86).forEach(p=>amp=Math.max(amp,p.a));Y.beginPath();for(let x=0;x<W;x++){let q=x/W,v=pulse(q,.62,amp),yy=H/2-v*50;x?Y.lineTo(x,yy):Y.moveTo(x,yy)}Y.strokeStyle='#58e39d';Y.lineWidth=2;Y.stroke()}
+function loop(){if(!run)return;t+=.016;if(t>4.8){run=false;draw();return}draw();raf=requestAnimationFrame(loop)}
+send.onclick=()=>{cancelAnimationFrame(raf);t=0;run=true;loop()};reset.onclick=()=>{run=false;cancelAnimationFrame(raf);t=0;ids.forEach(id=>els[id].value='50');ui();draw()};ids.forEach(id=>els[id].onchange=()=>{run=false;t=0;cancelAnimationFrame(raf);ui();draw()});window.onresize=()=>{fit(C,X);fit(S,Y);draw()};fit(C,X);fit(S,Y);ui();draw();
+</script>
+</body></html>
